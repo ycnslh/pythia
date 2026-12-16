@@ -18,7 +18,7 @@ Add the following **variables** (`vars`):
 | Variable | Example value |
 |---|---|
 | `LLM_URL` | `https://openrouter.ai/api/v1` |
-| `LLM_MODEL` | `nvidia/nemotron-3-super-120b-a12b:free` |
+| `LLM_MODEL` | `nvidia/nemotron-3.5-lightning:free` |
 | `PYTHIA_LANGUAGE` | `en` |
 | `CRITICALITY_THRESHOLD` | `1` |
 | `DISPLAY_THRESHOLD` | `4` |

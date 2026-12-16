@@ -198,7 +198,7 @@ The evaluator (`backend/evaluator.py`) sends each `RawEvent` to an OpenAI-compat
 
 Key implementation details:
 - **Streaming** (`stream=True`) to avoid timeouts on slow endpoints; chunks are accumulated then parsed
-- `temperature=0.1`, `max_tokens=512`, 120s client timeout
+- `temperature=0.1`, `max_tokens=4096`, 120s client timeout
 - `_strip_thinking()` removes `<think>...</think>` blocks from reasoning models
 - `_extract_json()` falls back to a regex `\{.*\}` match if direct parsing fails
 - Up to 3 attempts (`retries=2`), with exponential delay after API/network errors; returns `None` if all fail (event is dropped)
@@ -311,7 +311,7 @@ See `.env.example` (kept in sync with `backend/config.py`):
 ```env
 # LLM endpoint — OpenRouter (openrouter.ai) or any OpenAI-compatible server
 LLM_URL=https://openrouter.ai/api/v1
-LLM_MODEL=nvidia/nemotron-3-super-120b-a12b:free
+LLM_MODEL=nvidia/nemotron-3.5-lightning:free
 LLM_API_KEY=                # required
 
 # Display
