@@ -11,7 +11,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     # LLM — OpenAI-compatible endpoint (OpenRouter or any compatible server)
     llm_url: str = "https://openrouter.ai/api/v1"
-    llm_model: str = "nvidia/nemotron-3-super-120b-a12b:free"
+    llm_model: str = "nvidia/nemotron-3.5-lightning:free"
     llm_api_key: str = ""
     # Max simultaneous LLM requests (protects rate-limited / free-tier endpoints)
     llm_concurrency: int = 2

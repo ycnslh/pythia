@@ -160,7 +160,7 @@ async def _evaluate(event: RawEvent, retries: int) -> EvaluatedEvent | None:
                     {"role": "user", "content": user_content},
                 ],
                 temperature=0.1,
-                max_tokens=512,
+                max_tokens=4096,  # reasoning model: room for the JSON after its reasoning tokens
                 stream=True,
             )
             async for chunk in stream:

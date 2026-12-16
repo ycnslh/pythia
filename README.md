@@ -59,7 +59,7 @@ Variables are stored in GitHub Settings → Environments → `production` and in
 | Variable | Description | Default |
 |---|---|---|
 | `LLM_URL` | LLM endpoint (any OpenAI-compatible API) | `https://openrouter.ai/api/v1` |
-| `LLM_MODEL` | Model identifier | `nvidia/nemotron-3-super-120b-a12b:free` |
+| `LLM_MODEL` | Model identifier | `nvidia/nemotron-3.5-lightning:free` |
 | `LLM_API_KEY` | API key for the LLM endpoint | *(secret)* |
 | `PYTHIA_LANGUAGE` | UI and prompt language (`en` or `fr`) | `en` |
 | `CRITICALITY_THRESHOLD` | Discard events below this score (they appear nowhere) | `1` |
