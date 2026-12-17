@@ -95,11 +95,9 @@ jobs:
 
       - name: Wait for health
         run: |
-          PORT=$(grep '^PYTHIA_PORT=' .env | cut -d= -f2 | tr -d '\r')
-          PORT="${PORT:-8081}"
-          echo "Waiting for PYTHIA on port $PORT..."
+          echo "Waiting for PYTHIA /health (port interne 8000, via le conteneur)..."
           for i in $(seq 1 18); do
-            if curl -sf "http://localhost:${PORT}/health" > /dev/null; then
+            if docker compose exec -T pythia python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=4)" > /dev/null 2>&1; then
               echo "PYTHIA is healthy (attempt $i)"
               exit 0
             fi
@@ -112,25 +110,33 @@ jobs:
 
       - name: Smoke tests
         run: |
-          PORT=$(grep '^PYTHIA_PORT=' .env | cut -d= -f2 | tr -d '\r')
-          PORT="${PORT:-8081}"
+          # Plus de port publie sur l'hote : les controles passent par le
+          # conteneur lui-meme (port interne 8000, image sans curl/wget).
           FAILED=0
 
-          curl -sf "http://localhost:${PORT}/health" | grep -q '"ok"' \
-            && echo "PASS  /health" \
-            || { echo "FAIL  /health"; FAILED=1; }
+          if docker compose exec -T pythia python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8000/health', timeout=10).read().decode())" | grep -q '"ok"'; then
+            echo "PASS  /health"
+          else
+            echo "FAIL  /health"; FAILED=1
+          fi
 
-          curl -sf "http://localhost:${PORT}/api/events" | grep -q '"events"' \
-            && echo "PASS  /api/events" \
-            || { echo "FAIL  /api/events"; FAILED=1; }
+          if docker compose exec -T pythia python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8000/api/events', timeout=10).read().decode())" | grep -q '"events"'; then
+            echo "PASS  /api/events"
+          else
+            echo "FAIL  /api/events"; FAILED=1
+          fi
 
-          curl -sf "http://localhost:${PORT}/api/system" | grep -q '"cpu"' \
-            && echo "PASS  /api/system" \
-            || { echo "FAIL  /api/system"; FAILED=1; }
+          if docker compose exec -T pythia python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8000/api/system', timeout=10).read().decode())" | grep -q '"cpu"'; then
+            echo "PASS  /api/system"
+          else
+            echo "FAIL  /api/system"; FAILED=1
+          fi
 
-          curl -sf "http://localhost:${PORT}/display" | grep -qi "pythia" \
-            && echo "PASS  frontend (/display)" \
-            || { echo "FAIL  frontend (/display)"; FAILED=1; }
+          if docker compose exec -T pythia python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8000/display', timeout=10).read().decode())" | grep -qi "pythia"; then
+            echo "PASS  frontend (/display)"
+          else
+            echo "FAIL  frontend (/display)"; FAILED=1
+          fi
 
           # WebSocket: the first frame must be the history frame
           if docker compose exec -T pythia python - <<'PY'
