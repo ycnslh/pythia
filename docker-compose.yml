@@ -14,6 +14,15 @@ services:
       - "${PYTHIA_PORT:-8081}:8000"
     mem_limit: 256m
     memswap_limit: 256m
+    # Rejoint proxy-network pour etre joint par Traefik via http://pythia:8000
+    # (nom Docker) avant le retrait du publish 8081 (etape suivante).
+    networks:
+      - default
+      - proxy-network
 
 volumes:
   pythia-data:
+
+networks:
+  proxy-network:
+    external: true
