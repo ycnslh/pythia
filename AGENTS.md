@@ -22,4 +22,5 @@ Use functional React components and CSS modules. Share one connection via
 Mock sources and LLM calls. Use temporary state and keep secrets and real
 events out of fixtures. Keep this unauthenticated service on a trusted network.
 Get approval before live polling, model requests, deployment or merging to main.
-Even documentation-only pushes to main can deploy via the CI workflow.
+Pushes limited to Markdown or docs/ skip the workflow on main. Pull requests
+still run checks. Mixed changes can deploy after the checks pass.

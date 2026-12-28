@@ -106,16 +106,15 @@ sources:
 
 ## Deployment
 
-Deployment is fully automated via the GitHub Actions CI/CD pipeline on push to `main`.
+Pushes to `main` trigger deployment unless every changed path is a `.md` file
+or under `docs/`. Pull requests still run the checks.
 
-The self-hosted runner lints and tests the backend and the frontend (and builds the frontend), then:
+After the checks on GitHub-hosted runners pass, the self-hosted runner performs these steps.
 
 1. Generates `.env` from the `production` GitHub Environment
 2. Runs `docker compose up --build -d`
 3. Waits for the health check
 4. Runs smoke tests against `/health`, `/api/events`, `/api/system`, `/display` and the WebSocket
-
-To trigger a deploy: push to `main`.
 
 ## Local development
 
